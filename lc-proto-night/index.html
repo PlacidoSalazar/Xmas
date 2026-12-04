@@ -154,7 +154,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .gifts .pcard .meta{height:98px}
 
 /* dark band paddings (from Figma wrappers) */
-.band-dark{padding:var(--gap) 0 80px}
+.band-dark{padding:var(--gap) 0}  /* Figma: RADIANTE → Para regalar = 140 (space/chapter), antes 80 */
 .band-dark > .sec:first-child{margin-top:0}
 @media (min-width:769px){.band-dark{margin-top:0;padding-top:var(--gap)}}  /* Figma desktop: SATÉN → BRILLO = 140 (relleno 0 + space/chapter), antes 280 */
 .after-dark{margin-top:0}
@@ -288,7 +288,7 @@ Terciopelos profundos que encienden la noche.</p></header>
     </div>
   </section>
 
-  <div class="sec feature rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-2-m.jpg"><img src="img/feat-2.jpg" alt=""></picture></div>
+  <div class="sec feature rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-2-m.jpg?v=2"><img src="img/feat-2.jpg" alt=""></picture></div>
 
   <!-- AUDAZ -->
   <section class="sec">
@@ -299,6 +299,9 @@ Leopardo y brocados con fuego.</p></header>
       <a class="card rv" href="#"><div class="ph"><img src="img/aud-2.jpg" alt=""></div><div class="meta"><div class="name">Americana de brocado</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
     </div>
   </section>
+
+  <!-- Visual tras AUDAZ (en Figma ha pasado aquí desde después de RADIANTE) -->
+  <div class="sec feature rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-4-m.jpg?v=2"><img src="img/feat-4.jpg?v=2" alt=""></picture></div>
 
   <!-- ============ DARK BAND (misma superficie; se mantiene la estructura de la V1) ============ -->
   <div class="sec band-dark" id="dark">
@@ -314,10 +317,10 @@ Negro, brillo y joya que atraen.</p></header>
       <div class="lookbook" style="margin-top:var(--block-gap)">
         <a class="look-img rv" href="#"><div class="ph"><img src="img/mag-lookbook.jpg" alt=""></div><div class="meta"><div class="name">Compra el look</div><div class="price">4 productos</div></div></a>
         <div class="prods">
-          <a class="pcard rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Americana negra</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
-          <a class="pcard rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Top negro</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
-          <a class="pcard rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Pantalón negro de vestir</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
-          <a class="pcard rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Bolso con tachas</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
+          <a class="pcard rv" href="#"><div class="ph"><img src="img/pack-bolso.jpg" alt=""></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Americana negra</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
+          <a class="pcard rv" href="#"><div class="ph"><img src="img/pack-bolso.jpg" alt=""></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Top negro</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
+          <a class="pcard rv" href="#"><div class="ph"><img src="img/pack-bolso.jpg" alt=""></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Pantalón negro de vestir</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
+          <a class="pcard rv" href="#"><div class="ph"><img src="img/pack-bolso.jpg" alt=""></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Bolso con tachas</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
         </div>
       </div>
     </section>
@@ -331,15 +334,13 @@ Satén verde y destellos inesperados.</p></header>
       <div class="lookbook">
         <a class="look-img rv" href="#"><div class="ph"><img src="img/rad-lookbook.jpg" alt=""></div><div class="meta"><div class="name">Compra el look</div><div class="price">4 productos</div></div></a>
         <div class="prods">
-          <a class="pcard rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Americana de satén verde</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
-          <a class="pcard rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Top de satén verde</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
-          <a class="pcard rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Pantalón de satén verde</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
-          <a class="pcard rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Collar de cadena</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
+          <a class="pcard rv" href="#"><div class="ph"><img src="img/pack-bolso.jpg" alt=""></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Americana de satén verde</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
+          <a class="pcard rv" href="#"><div class="ph"><img src="img/pack-bolso.jpg" alt=""></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Top de satén verde</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
+          <a class="pcard rv" href="#"><div class="ph"><img src="img/pack-bolso.jpg" alt=""></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Pantalón de satén verde</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
+          <a class="pcard rv" href="#"><div class="ph"><img src="img/pack-bolso.jpg" alt=""></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Collar de cadena</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
         </div>
       </div>
     </section>
-
-    <div class="sec feature rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-4-m.jpg"><img src="img/feat-4.jpg" alt=""></picture></div>
   </div>
   <!-- ============ /DARK BAND ============ -->
 
