@@ -6,6 +6,7 @@ Prototipos HTML estáticos de la landing de Navidad FW26. Sin build, sin framewo
 
 - `lc-proto/` — V1 (la que se está revisando). No romperla: está en revisión.
 - `lc-proto-editorial/` — V2 editorial (broken grid + parallax muy sutil). Copia de `lc-proto` como base.
+- `lc-proto-night/` — segunda landing, "ONE NIGHT ONLY · The Xmas Edit II" (all black, modo Dark). Copia de `lc-proto` con otro texto e imágenes. Proyecto Vercel `xmas-lc-proto-night`. Figma: frame "★ HARD XMAS · Xmas Edit II · Desktop".
 - Cada carpeta es un proyecto de Vercel independiente (Framework: Other, sin build); su **Root Directory** es la carpeta. Cada una tiene su `index.html` (CSS y JS inline), `img/`, `video/` y `vercel.json`.
 - Los assets (`img/`, `video/`) se exportan desde Figma y se suben tal cual. Los assets compartidos se duplican en cada carpeta (Vercel solo sirve lo que hay bajo su Root Directory).
 - Push directo a `main`; Vercel despliega solo.
