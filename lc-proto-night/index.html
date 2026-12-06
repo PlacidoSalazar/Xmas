@@ -75,6 +75,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .hero .media picture{display:block;width:100%;height:100%}
 .hero .media img{position:absolute;inset:0}  /* Safari iOS: no depender del % de alto a través de <picture> */
 .hero .media{position:absolute;inset:0}
+.hero .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity calc(1.2s * var(--tempo)) var(--soft)}
+.hero .media video.on{opacity:1}
 .hero .copy{position:absolute;left:0;right:0;bottom:100px;text-align:center}  /* Figma desktop: texto a 100px del borde inferior */
 .hero h1{font-weight:800;font-size:clamp(1.5rem,0.950rem + 0.615vw,1.6875rem);line-height:clamp(1.75rem,1.016rem + 0.820vw,2rem);text-transform:uppercase}
 .hero p{font-size:clamp(0.875rem,0.508rem + 0.410vw,1rem);line-height:clamp(1.1875rem,0.637rem + 0.615vw,1.375rem);margin-top:8px}
@@ -254,9 +256,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 </svg></a></nav>
   </header>
 
-  <!-- HERO -->
+  <!-- HERO (vídeo; la imagen es el póster y el respaldo) -->
   <section class="hero" id="hero">
-    <div class="media"><picture><source media="(max-width:768px)" srcset="img/hero-m.jpg"><img src="img/hero.jpg" alt=""></picture></div>
+    <div class="media"><picture><source media="(max-width:768px)" srcset="img/hero-m.jpg?v=3"><img src="img/hero.jpg?v=3" alt=""></picture><video muted loop playsinline preload="auto" data-src="video/hero.mp4" data-src-m="video/hero-m.mp4" aria-hidden="true"></video></div>
     <div class="copy">
       <h1>One Night Only</h1>
       <p>Dressed for the night of the year.</p>
@@ -268,42 +270,41 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     <header class="chapter rv"><h2>Imponente</h2><p>Hay entradas que no se olvidan.
 Pata de gallo y pelo que se imponen.</p></header>
     <div class="grid">
-      <a class="card rv" href="#"><div class="ph"><img src="img/imp-1.jpg" alt=""></div><div class="meta"><div class="name">Abrigo pata de gallo</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
-      <a class="card rv" href="#"><div class="ph"><img src="img/imp-2.jpg" alt=""></div><div class="meta"><div class="name">Pantalón negro de vestir</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+      <a class="card rv" href="#"><div class="ph"><img src="img/imp-1.jpg?v=3" alt=""></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+      <a class="card rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
     </div>
     <div class="grid">
-      <a class="card big rv" href="#"><div class="ph"><img src="img/imp-big.jpg" alt=""></div><div class="meta"><div class="name">Abrigo de pelo con tachas</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+      <a class="card big rv" href="#"><div class="ph"><img src="img/imp-big.jpg?v=3" alt=""></div><div class="meta"><div class="name">Abrigo de pelo con tachas</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
     </div>
   </section>
 
-  <div class="sec feature rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-1-m.jpg?v=2"><img src="img/feat-1.jpg?v=2" alt=""></picture></div>
+  <div class="sec feature rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-1-m.jpg?v=3"><img src="img/feat-1.jpg?v=3" alt=""></picture></div>
 
-  <!-- APASIONADA -->
+  <!-- DISTINGUIDA -->
   <section class="sec">
-    <header class="chapter rv"><h2>Apasionada</h2><p>El rojo como declaración.
-Terciopelos profundos que encienden la noche.</p></header>
+    <header class="chapter rv"><h2>Distinguida</h2><p>La elegancia no levanta la voz.
+Terciopelo verde botella y un escudo con historia.</p></header>
     <div class="grid">
-      <a class="card look rv" href="#"><div class="ph"><img src="img/pas-look.jpg" alt=""></div><div class="meta"><div class="name">Compra el look</div><div class="price">2 productos</div></div></a>
-      <a class="card rv" href="#"><div class="ph"><img src="img/pas-1.jpg" alt=""></div><div class="meta"><div class="name">Pantalón de terciopelo</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+      <a class="card look rv" href="#"><div class="ph"><img src="img/dist-look.jpg?v=3" alt=""></div><div class="meta"><div class="name">Compra el look</div><div class="price">2 productos</div></div></a>
+      <a class="card rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
     </div>
   </section>
 
-  <div class="sec feature rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-2-m.jpg?v=2"><img src="img/feat-2.jpg" alt=""></picture></div>
+  <div class="sec feature rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-2-m.jpg?v=3"><img src="img/feat-2.jpg?v=3" alt=""></picture></div>
 
   <!-- AUDAZ -->
   <section class="sec">
     <header class="chapter rv"><h2>Audaz</h2><p>Atreverse es la nueva elegancia.
-Leopardo y brocados con fuego.</p></header>
+Brocados y lentejuelas con fuego.</p></header>
     <div class="grid">
-      <a class="card rv" href="#"><div class="ph"><img src="img/aud-1.jpg" alt=""></div><div class="meta"><div class="name">Camisa de satén leopardo</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
-      <a class="card rv" href="#"><div class="ph"><img src="img/aud-2.jpg" alt=""></div><div class="meta"><div class="name">Americana de brocado</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+      <a class="card rv" href="#"><div class="ph"><img src="img/aud-1.jpg?v=3" alt=""></div><div class="meta"><div class="name">Traje de brocado</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+      <a class="card rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
     </div>
   </section>
 
-  <!-- Visual tras AUDAZ (en Figma ha pasado aquí desde después de RADIANTE) -->
-  <div class="sec feature rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-4-m.jpg?v=2"><img src="img/feat-4.jpg?v=2" alt=""></picture></div>
+  <div class="sec feature rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-3-m.jpg?v=3"><img src="img/feat-3.jpg?v=3" alt=""></picture></div>
 
-  <!-- ============ DARK BAND (misma superficie; se mantiene la estructura de la V1) ============ -->
+  <!-- ============ DARK BAND ============ -->
   <div class="sec band-dark" id="dark">
 
     <!-- MAGNÉTICA -->
@@ -311,36 +312,38 @@ Leopardo y brocados con fuego.</p></header>
       <header class="chapter rv"><h2>Magnética</h2><p>Imposible apartar la mirada.
 Negro, brillo y joya que atraen.</p></header>
       <div class="grid">
-        <a class="card look rv" href="#"><div class="ph"><img src="img/mag-look.jpg" alt=""></div><div class="meta"><div class="name">Compra el look</div><div class="price">3 productos</div></div></a>
-        <a class="card rv" href="#"><div class="ph"><img src="img/mag-1.jpg" alt=""></div><div class="meta"><div class="name">Vestido largo de punto brillo</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+        <a class="card look rv" href="#"><div class="ph"><img src="img/mag-look.jpg?v=3" alt=""></div><div class="meta"><div class="name">Compra el look</div><div class="price">3 productos</div></div></a>
+        <a class="card rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
       </div>
       <div class="lookbook" style="margin-top:var(--block-gap)">
-        <a class="look-img rv" href="#"><div class="ph"><img src="img/mag-lookbook.jpg" alt=""></div><div class="meta"><div class="name">Compra el look</div><div class="price">4 productos</div></div></a>
+        <a class="look-img rv" href="#"><div class="ph"><img src="img/mag-lookbook.jpg?v=3" alt=""></div><div class="meta"><div class="name">Compra el look</div><div class="price">4 productos</div></div></a>
         <div class="prods">
-          <a class="pcard rv" href="#"><div class="ph"><img src="img/pack-bolso.jpg" alt=""></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Americana negra</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
-          <a class="pcard rv" href="#"><div class="ph"><img src="img/pack-bolso.jpg" alt=""></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Top negro</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
-          <a class="pcard rv" href="#"><div class="ph"><img src="img/pack-bolso.jpg" alt=""></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Pantalón negro de vestir</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
-          <a class="pcard rv" href="#"><div class="ph"><img src="img/pack-bolso.jpg" alt=""></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Bolso con tachas</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
+          <a class="pcard rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
+          <a class="pcard rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
+          <a class="pcard rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
+          <a class="pcard rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
         </div>
       </div>
     </section>
 
-    <div class="sec feature rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-3-m.jpg"><img src="img/feat-3.jpg" alt=""></picture></div>
+    <div class="sec feature rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-4-m.jpg?v=3"><img src="img/feat-4.jpg?v=3" alt=""></picture></div>
 
     <!-- RADIANTE -->
     <section class="sec">
       <header class="chapter rv"><h2>Radiante</h2><p>Brindar hasta el final.
 Satén verde y destellos inesperados.</p></header>
       <div class="lookbook">
-        <a class="look-img rv" href="#"><div class="ph"><img src="img/rad-lookbook.jpg" alt=""></div><div class="meta"><div class="name">Compra el look</div><div class="price">4 productos</div></div></a>
+        <a class="look-img rv" href="#"><div class="ph"><img src="img/rad-lookbook.jpg?v=3" alt=""></div><div class="meta"><div class="name">Compra el look</div><div class="price">4 productos</div></div></a>
         <div class="prods">
-          <a class="pcard rv" href="#"><div class="ph"><img src="img/pack-bolso.jpg" alt=""></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Americana de satén verde</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
-          <a class="pcard rv" href="#"><div class="ph"><img src="img/pack-bolso.jpg" alt=""></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Top de satén verde</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
-          <a class="pcard rv" href="#"><div class="ph"><img src="img/pack-bolso.jpg" alt=""></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Pantalón de satén verde</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
-          <a class="pcard rv" href="#"><div class="ph"><img src="img/pack-bolso.jpg" alt=""></div><div class="meta"><div class="tag">Nuevo</div><div class="name">Collar de cadena</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
+          <a class="pcard rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
+          <a class="pcard rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
+          <a class="pcard rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
+          <a class="pcard rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
         </div>
       </div>
     </section>
+
+    <div class="sec feature rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-5-m.jpg?v=3"><img src="img/feat-5.jpg?v=3" alt=""></picture></div>
   </div>
   <!-- ============ /DARK BAND ============ -->
 
@@ -348,10 +351,10 @@ Satén verde y destellos inesperados.</p></header>
   <section class="after-dark">
     <div class="gifts-head"><h2>Para regalar</h2><a href="#">Ver Gift guide</a></div>
     <div class="gifts">
-      <a class="pcard rv" href="#"><div class="ph"><img src="img/gift-1.jpg" alt=""></div><div class="meta"><div class="tag">Regalo</div><div class="name">Bolso leopardo</div><div class="price">00,00 €</div></div></a>
-      <a class="pcard rv" href="#"><div class="ph"><img src="img/gift-2.jpg" alt=""></div><div class="meta"><div class="tag">Regalo</div><div class="name">Pendientes joya</div><div class="price">00,00 €</div></div></a>
-      <a class="pcard rv" href="#"><div class="ph"><img src="img/gift-3.jpg" alt=""></div><div class="meta"><div class="tag">Regalo</div><div class="name">Bolso con tachas</div><div class="price">00,00 €</div></div></a>
-      <a class="pcard rv" href="#"><div class="ph"><img src="img/gift-4.jpg" alt=""></div><div class="meta"><div class="tag">Regalo</div><div class="name">Collar lazo joya</div><div class="price">00,00 €</div></div></a>
+      <a class="pcard rv" href="#"><div class="ph"><img src="img/gift-1.jpg?v=3" alt=""></div><div class="meta"><div class="tag">Regalo</div><div class="name">Bolso leopardo</div><div class="price">00,00 €</div></div></a>
+      <a class="pcard rv" href="#"><div class="ph"><img src="img/gift-2.jpg?v=3" alt=""></div><div class="meta"><div class="tag">Regalo</div><div class="name">Pendientes joya</div><div class="price">00,00 €</div></div></a>
+      <a class="pcard rv" href="#"><div class="ph"><img src="img/gift-3.jpg?v=3" alt=""></div><div class="meta"><div class="tag">Regalo</div><div class="name">Bolso con tachas</div><div class="price">00,00 €</div></div></a>
+      <a class="pcard rv" href="#"><div class="ph"><img src="img/gift-4.jpg?v=3" alt=""></div><div class="meta"><div class="tag">Regalo</div><div class="name">Collar lazo joya</div><div class="price">00,00 €</div></div></a>
     </div>
   </section>
 
@@ -406,6 +409,14 @@ Satén verde y destellos inesperados.</p></header>
   const stagger = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stagger')) || .14;
   const hero = document.getElementById('hero');
   requestAnimationFrame(() => setTimeout(() => hero.classList.add('in'), 60));
+
+  // hero en vídeo: se carga tras la imagen; sin movimiento reducido ni ahorro de datos
+  const hv = document.querySelector('.hero .media video');
+  if (hv && !reduce && !(navigator.connection && navigator.connection.saveData)){
+    hv.src = matchMedia('(max-width:768px)').matches ? hv.dataset.srcM : hv.dataset.src;
+    hv.addEventListener('playing', () => hv.classList.add('on'), { once:true });
+    hv.play().catch(() => {});
+  }
 
   // Reveal on enter
   const io = new IntersectionObserver(es => es.forEach(e => {
