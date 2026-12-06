@@ -136,6 +136,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .lookbook .look-img .price{margin-top:8px;line-height:clamp(1.0625rem,0.696rem + 0.410vw,1.1875rem)}
 .pcard .ph{aspect-ratio:353/530;overflow:hidden;background:var(--surface-product)}
 .ph.empty{background:var(--placeholder)}
+.ph img{height:calc(100% + 1px)}  /* sobresale 1px y el marco recorta: sin raya clara por redondeo de subpíxel */
+.band-dark .card .ph,.band-dark .pcard .ph,.band-dark .look-img .ph{background:var(--surface-dark)}
+.band-dark .card .ph.empty,.band-dark .pcard .ph.empty{background:var(--placeholder)}
 .pcard .ph img{transition:transform calc(1.333s * var(--tempo)) var(--ease)}
 .pcard .meta{padding:16px var(--text-inset) 0;height:126px}
 .tag{font-size:clamp(0.75rem,0.383rem + 0.410vw,0.875rem);line-height:clamp(1rem,0.633rem + 0.410vw,1.125rem);font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--fg2)}
@@ -258,7 +261,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
   <!-- HERO (vídeo; la imagen es el póster y el respaldo) -->
   <section class="hero" id="hero">
-    <div class="media"><picture><source media="(max-width:768px)" srcset="img/hero-m.jpg?v=3"><img src="img/hero.jpg?v=3" alt=""></picture><video muted loop playsinline preload="auto" data-src="video/hero.mp4" data-src-m="video/hero-m.mp4" aria-hidden="true"></video></div>
+    <div class="media"><picture><source media="(max-width:768px)" srcset="img/hero-m.jpg?v=4"><img src="img/hero.jpg?v=4" alt=""></picture><video muted loop playsinline preload="auto" data-src="video/hero-v2.mp4" data-src-m="video/hero-m-v2.mp4" aria-hidden="true"></video></div>
     <div class="copy">
       <h1>One Night Only</h1>
       <p>Dressed for the night of the year.</p>
