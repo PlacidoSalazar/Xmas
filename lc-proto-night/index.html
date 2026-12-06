@@ -135,10 +135,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .lookbook .look-img .name{font-size:clamp(0.875rem,0.508rem + 0.410vw,1rem);line-height:clamp(1.0625rem,0.696rem + 0.410vw,1.1875rem)}
 .lookbook .look-img .price{margin-top:8px;line-height:clamp(1.0625rem,0.696rem + 0.410vw,1.1875rem)}
 .pcard .ph{aspect-ratio:353/530;overflow:hidden;background:var(--surface-product)}
-.ph.empty{background:var(--placeholder)}
+.ph.empty{background:#fff}  /* Figma: card en blanco = #ffffff */
 .ph img{height:calc(100% + 1px)}  /* sobresale 1px y el marco recorta: sin raya clara por redondeo de subpíxel */
 .band-dark .card .ph,.band-dark .pcard .ph,.band-dark .look-img .ph{background:var(--surface-dark)}
-.band-dark .card .ph.empty,.band-dark .pcard .ph.empty{background:var(--placeholder)}
+.band-dark .card .ph.empty,.band-dark .pcard .ph.empty{background:#fff}
 .pcard .ph img{transition:transform calc(1.333s * var(--tempo)) var(--ease)}
 .pcard .meta{padding:16px var(--text-inset) 0;height:126px}
 .tag{font-size:clamp(0.75rem,0.383rem + 0.410vw,0.875rem);line-height:clamp(1rem,0.633rem + 0.410vw,1.125rem);font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--fg2)}
@@ -319,7 +319,7 @@ Negro, brillo y joya que atraen.</p></header>
         <a class="card rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
       </div>
       <div class="lookbook" style="margin-top:var(--block-gap)">
-        <a class="look-img rv" href="#"><div class="ph"><img src="img/mag-lookbook.jpg?v=3" alt=""></div><div class="meta"><div class="name">Compra el look</div><div class="price">4 productos</div></div></a>
+        <a class="look-img rv" href="#"><div class="ph"><img src="img/mag-lookbook.jpg?v=4" alt=""></div><div class="meta"><div class="name">Compra el look</div><div class="price">4 productos</div></div></a>
         <div class="prods">
           <a class="pcard rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
           <a class="pcard rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
