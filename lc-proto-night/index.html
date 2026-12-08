@@ -106,6 +106,16 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .look .name{font-size:clamp(0.875rem,0.508rem + 0.410vw,1rem);line-height:clamp(1.125rem,0.575rem + 0.615vw,1.3125rem)}
 .look .price{margin-top:8px}
 
+/* Figma desktop: parejas escalonadas (472 en x=123 y x=718; la segunda baja 200) */
+@media (min-width:769px){
+  .grid.stagger{justify-content:flex-start;gap:0}
+  .grid.stagger .card{margin-left:8.59%}               /* 123 / 1432 */
+  .grid.stagger .card:nth-child(2){margin-top:13.97%}  /* 200 / 1432 */
+  .feature.bleed{width:100%;margin-left:0;margin-right:0}  /* lazo y camisa: 1432 */
+  .feature.narrow{width:calc(100% - 4 * var(--inset));margin-left:calc(2 * var(--inset));margin-right:calc(2 * var(--inset))}  /* leopardo: 1416 */
+  .sec.after-narrow{margin-top:calc(var(--gap) + 146px)}  /* Figma: leopardo → Radiante = 306 */
+}
+
 /* feature image */
 /* preloader: shimmer gris mientras carga imagen/vídeo */
 .ph,.feature{position:relative}
@@ -272,13 +282,13 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <section class="sec">
     <header class="chapter rv"><h2>Imponente</h2><p>Hay entradas que no se olvidan.
 Pata de gallo y pelo que se imponen.</p></header>
-    <div class="grid">
-      <a class="card rv" href="#"><div class="ph"><img src="img/imp-1.jpg?v=3" alt=""></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+    <div class="grid stagger">
+      <a class="card rv" href="#"><div class="ph"><img src="img/imp-gallo.jpg" alt=""></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
       <a class="card rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
     </div>
   </section>
 
-  <div class="sec feature rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-1-m.jpg?v=3"><img src="img/feat-1.jpg?v=3" alt=""></picture></div>
+  <div class="sec feature bleed rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-1-m.jpg?v=3"><img src="img/feat-1.jpg?v=3" alt=""></picture></div>
 
   <!-- ============ DARK BAND ============ -->
   <div class="sec band-dark" id="dark">
@@ -302,7 +312,7 @@ Negro, brillo y joya que atraen.</p></header>
     <section class="sec">
     <header class="chapter rv"><h2>Distinguida</h2><p>La elegancia no levanta la voz.
 Terciopelo verde botella y un escudo con historia.</p></header>
-    <div class="grid">
+    <div class="grid stagger">
       <a class="card look rv" href="#"><div class="ph"><img src="img/dist-look.jpg?v=3" alt=""></div><div class="meta"><div class="name">Compra el look</div><div class="price">2 productos</div></div></a>
       <a class="card rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
     </div>
@@ -311,13 +321,13 @@ Terciopelo verde botella y un escudo con historia.</p></header>
     </div>
   </section>
 
-    <div class="sec feature rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-3-m.jpg?v=3"><img src="img/feat-3.jpg?v=3" alt=""></picture></div>
+    <div class="sec feature bleed rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-camisa-m.jpg"><img src="img/feat-camisa.jpg" alt=""></picture></div>
 
     <!-- AUDAZ -->
     <section class="sec">
     <header class="chapter rv"><h2>Audaz</h2><p>Atreverse es la nueva elegancia.
 Brocados y lentejuelas con fuego.</p></header>
-    <div class="grid">
+    <div class="grid stagger">
       <a class="card rv" href="#"><div class="ph"><img src="img/aud-1.jpg?v=3" alt=""></div><div class="meta"><div class="name">Traje de brocado</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
       <a class="card rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
     </div>
@@ -326,10 +336,10 @@ Brocados y lentejuelas con fuego.</p></header>
     </div>
   </section>
 
-    <div class="sec feature rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-leopardo-m.jpg"><img src="img/feat-leopardo.jpg" alt=""></picture></div>
+    <div class="sec feature narrow rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-leopardo-m.jpg"><img src="img/feat-leopardo.jpg" alt=""></picture></div>
 
     <!-- RADIANTE -->
-    <section class="sec">
+    <section class="sec after-narrow">
       <header class="chapter rv"><h2>Radiante</h2><p>Brindar hasta el final.
 Satén verde y destellos inesperados.</p></header>
       <div class="lookbook">
@@ -342,6 +352,8 @@ Satén verde y destellos inesperados.</p></header>
         </div>
       </div>
     </section>
+
+    <div class="sec feature rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-brocado-m.jpg"><img src="img/feat-brocado.jpg" alt=""></picture></div>
   </div>
   <!-- ============ /DARK BAND ============ -->
 

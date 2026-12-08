@@ -9,7 +9,8 @@ Prototipo HTML estático de la segunda landing de Navidad (concepto de partida: 
 - Toda la landing en modo **Dark** de LC · Color semantic (`--bg`, `--fg`, `--fg2` y los `--light-*` con los valores Dark), footer incluido.
 - Dividers del footer: `white/alpha-20` (blanco al 20 %).
 - Las cards sin foto van en blanco, como en Figma (pendientes de packshot).
-- Visuales full width, en orden de página: `feat-1` (lazo joya, tras Imponente), `feat-3` (camisa blanca, tras Distinguida), `feat-leopardo` (tras Audaz).
+- Visuales full width, en orden de página: `feat-1` (lazo joya, tras Imponente), `feat-camisa` (tras Distinguida), `feat-leopardo` (tras Audaz), `feat-brocado` (tras Radiante).
+- Desktop: las parejas de Imponente, Distinguida y Audaz van escalonadas (`.grid.stagger`).
 - Mobile de los visuales: recorte 2:3 centrado de lo que se ve en desktop (render 2x de Figma), sin deformar.
 - Capítulos: Imponente, Magnética, Distinguida, Audaz, Radiante.
 
