@@ -10,7 +10,7 @@ Prototipo HTML estático de la segunda landing de Navidad (concepto de partida: 
 - Dividers del footer: `white/alpha-20` (blanco al 20 %).
 - Las cards sin foto van en blanco, como en Figma (pendientes de packshot).
 - Visuales full width, en orden de página: `feat-1` (lazo joya, tras Imponente), `feat-camisa` (tras Distinguida), `feat-leopardo` (tras Audaz), `feat-brocado` (tras Radiante).
-- Desktop: las parejas de Imponente, Distinguida y Audaz van escalonadas (`.grid.stagger`).
+- Desktop: grid de 12 columnas como en Figma (`.g12`). Cada card declara `--col`, `--span` y `--drop`; las parejas de Imponente, Distinguida y Audaz van en col 2 y col 7 (esta baja `--pair-drop`), la card grande en col 4 con 6.
 - Mobile de los visuales: recorte 2:3 centrado de lo que se ve en desktop (render 2x de Figma), sin deformar.
 - Capítulos: Imponente, Magnética, Distinguida, Audaz, Radiante.
 

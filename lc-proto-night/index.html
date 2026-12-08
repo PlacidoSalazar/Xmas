@@ -36,6 +36,8 @@
   --heading-gap:8px;    /* space/heading    8 |  8 */
   --inset:4px;          /* grid/margin             4 | 4  */
   --gutter:4px;         /* grid/gutter             4 | 4  */
+  --cols:12;            /* columnas desktop (grid de Figma) */
+  --pair-drop:14.045cqw;/* caída de la card derecha: 200 sobre 1424 */
   --text-inset:12px;    /* grid/text-inset        12 | 12 */
   --ease:cubic-bezier(.16,.84,.3,1); /* UI: header, hover */
   --rise:24px; /* recorrido vertical de la entrada (único valor global) */
@@ -106,11 +108,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .look .name{font-size:clamp(0.875rem,0.508rem + 0.410vw,1rem);line-height:clamp(1.125rem,0.575rem + 0.615vw,1.3125rem)}
 .look .price{margin-top:8px}
 
-/* Figma desktop: parejas escalonadas (472 en x=123 y x=718; la segunda baja 200) */
+/* Grid editorial desktop, igual que en Figma: 12 columnas, margen y gutter 4.
+   Cada pieza declara --col (columna de inicio), --span (cuántas ocupa) y, si baja, --drop. */
 @media (min-width:769px){
-  .grid.stagger{justify-content:flex-start;gap:0}
-  .grid.stagger .card{margin-left:8.59%}               /* 123 / 1432 */
-  .grid.stagger .card:nth-child(2){margin-top:13.97%}  /* 200 / 1432 */
+  .g12{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gutter);padding:0 var(--inset);align-items:start;container-type:inline-size}
+  .g12 > *{grid-column:var(--col) / span var(--span);margin-top:var(--drop,0)}
   .feature.bleed{width:100%;margin-left:0;margin-right:0}  /* lazo y camisa: 1432 */
   .feature.narrow{width:calc(100% - 4 * var(--inset));margin-left:calc(2 * var(--inset));margin-right:calc(2 * var(--inset))}  /* leopardo: 1416 */
   .sec.after-narrow{margin-top:calc(var(--gap) + 146px)}  /* Figma: leopardo → Radiante = 306 */
@@ -282,9 +284,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <section class="sec">
     <header class="chapter rv"><h2>Imponente</h2><p>Hay entradas que no se olvidan.
 Pata de gallo y pelo que se imponen.</p></header>
-    <div class="grid stagger">
-      <a class="card rv" href="#"><div class="ph"><img src="img/imp-gallo.jpg" alt=""></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
-      <a class="card rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+    <div class="grid g12">
+      <a style="--col:2;--span:4" class="card rv" href="#"><div class="ph"><img src="img/imp-gallo.jpg" alt=""></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+      <a style="--col:7;--span:4;--drop:var(--pair-drop)" class="card rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
     </div>
   </section>
 
@@ -312,12 +314,12 @@ Negro, brillo y joya que atraen.</p></header>
     <section class="sec">
     <header class="chapter rv"><h2>Distinguida</h2><p>La elegancia no levanta la voz.
 Terciopelo verde botella y un escudo con historia.</p></header>
-    <div class="grid stagger">
-      <a class="card look rv" href="#"><div class="ph"><img src="img/dist-look.jpg?v=3" alt=""></div><div class="meta"><div class="name">Compra el look</div><div class="price">2 productos</div></div></a>
-      <a class="card rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+    <div class="grid g12">
+      <a style="--col:2;--span:4" class="card look rv" href="#"><div class="ph"><img src="img/dist-look.jpg?v=3" alt=""></div><div class="meta"><div class="name">Compra el look</div><div class="price">2 productos</div></div></a>
+      <a style="--col:7;--span:4;--drop:var(--pair-drop)" class="card rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
     </div>
-    <div class="grid">
-      <a class="card big rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Abrigo de pelo con tachas</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+    <div class="grid g12">
+      <a style="--col:4;--span:6" class="card big rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Abrigo de pelo con tachas</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
     </div>
   </section>
 
@@ -327,12 +329,12 @@ Terciopelo verde botella y un escudo con historia.</p></header>
     <section class="sec">
     <header class="chapter rv"><h2>Audaz</h2><p>Atreverse es la nueva elegancia.
 Brocados y lentejuelas con fuego.</p></header>
-    <div class="grid stagger">
-      <a class="card rv" href="#"><div class="ph"><img src="img/aud-1.jpg?v=3" alt=""></div><div class="meta"><div class="name">Traje de brocado</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
-      <a class="card rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+    <div class="grid g12">
+      <a style="--col:2;--span:4" class="card rv" href="#"><div class="ph"><img src="img/aud-1.jpg?v=3" alt=""></div><div class="meta"><div class="name">Traje de brocado</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+      <a style="--col:7;--span:4;--drop:var(--pair-drop)" class="card rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
     </div>
-    <div class="grid">
-      <a class="card big rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Abrigo de pelo con tachas</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+    <div class="grid g12">
+      <a style="--col:4;--span:6" class="card big rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Abrigo de pelo con tachas</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
     </div>
   </section>
 
