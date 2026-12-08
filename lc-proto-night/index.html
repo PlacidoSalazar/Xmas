@@ -31,7 +31,7 @@
   --line-height-chapter-description:clamp(1.125rem,0.575rem + 0.615vw,1.3125rem);      /*                      18 | 18 */
   /* spacing tokens = LC · Spacing (Figma): Desktop | Mobile */
   --page-max:none;      /* full width: sin tope. Para limitar, p. ej. 1920px (se centra a partir de ahí) */
-  --gap:clamp(160px,11.17vw,215px);      /* space/chapter  160 | 64 · crece solo por encima de 1432 */
+  --gap:160px;                           /* space/chapter  160 | 64 · fijo en todas las pantallas */
   --block-gap:clamp(80px,5.59vw,107px);  /* space/block     80 | 36 · crece solo por encima de 1432 */
   --heading-gap:8px;    /* space/heading    8 |  8 */
   --inset:4px;          /* grid/margin             4 | 4  */
@@ -115,8 +115,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
   .g12{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gutter);padding:0 var(--inset);align-items:start;container-type:inline-size}
   .g12 > *{grid-column:var(--col) / span var(--span);margin-top:var(--drop,0)}
   .feature.bleed{width:100%;margin-left:0;margin-right:0}  /* lazo y camisa: 1432 */
-  .feature.narrow{width:calc(100% - 4 * var(--inset));margin-left:calc(2 * var(--inset));margin-right:calc(2 * var(--inset))}  /* leopardo: 1416 */
-  .sec.after-narrow{margin-top:calc(var(--gap) + 146px)}  /* Figma: leopardo → Radiante = 306 */
 }
 
 /* feature image */
@@ -339,10 +337,10 @@ Brocados y lentejuelas con fuego.</p></header>
     </div>
   </section>
 
-    <div class="sec feature narrow rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-leopardo-m.jpg"><img src="img/feat-leopardo.jpg" alt=""></picture></div>
+    <div class="sec feature rv" data-parallax><picture><source media="(max-width:768px)" srcset="img/feat-leopardo-m.jpg"><img src="img/feat-leopardo.jpg" alt=""></picture></div>
 
     <!-- RADIANTE -->
-    <section class="sec after-narrow">
+    <section class="sec">
       <header class="chapter rv"><h2>Radiante</h2><p>Brindar hasta el final.
 Satén verde y destellos inesperados.</p></header>
       <div class="lookbook">
