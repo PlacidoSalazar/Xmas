@@ -40,6 +40,7 @@
   --pair-drop:14.045cqw;/* caída de la card derecha: 200 sobre 1424 */
   --text-inset:12px;    /* grid/text-inset        12 | 12 */
   --ease:cubic-bezier(.16,.84,.3,1); /* UI: header, hover */
+  --float:56px; /* flotación de las cards editoriales (desktop): único valor a tocar; 0 la apaga */
   --rise:24px; /* recorrido vertical de la entrada (único valor global) */
   --stagger:.18; /* s entre hermanos de una misma fila, x --tempo */
   --soft:cubic-bezier(.22,.61,.36,1); /* atmósfera: hero, reveals, fundidos de imagen */
@@ -285,8 +286,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     <header class="chapter rv"><h2>Imponente</h2><p>Hay entradas que no se olvidan.
 Pata de gallo y pelo que se imponen.</p></header>
     <div class="grid g12">
-      <a style="--col:2;--span:4" class="card rv" href="#"><div class="ph"><img src="img/imp-gallo.jpg" alt=""></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
-      <a style="--col:7;--span:4;--drop:var(--pair-drop)" class="card rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+      <a style="--col:2;--span:4" data-speed=".35" class="card rv" href="#"><div class="ph"><img src="img/imp-gallo.jpg" alt=""></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+      <a style="--col:7;--span:4;--drop:var(--pair-drop)" data-speed="1" class="card rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
     </div>
   </section>
 
@@ -315,11 +316,11 @@ Negro, brillo y joya que atraen.</p></header>
     <header class="chapter rv"><h2>Distinguida</h2><p>La elegancia no levanta la voz.
 Terciopelo verde botella y un escudo con historia.</p></header>
     <div class="grid g12">
-      <a style="--col:2;--span:4" class="card look rv" href="#"><div class="ph"><img src="img/dist-look.jpg?v=3" alt=""></div><div class="meta"><div class="name">Compra el look</div><div class="price">2 productos</div></div></a>
-      <a style="--col:7;--span:4;--drop:var(--pair-drop)" class="card rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+      <a style="--col:2;--span:4" data-speed=".35" class="card look rv" href="#"><div class="ph"><img src="img/dist-look.jpg?v=3" alt=""></div><div class="meta"><div class="name">Compra el look</div><div class="price">2 productos</div></div></a>
+      <a style="--col:7;--span:4;--drop:var(--pair-drop)" data-speed="1" class="card rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
     </div>
     <div class="grid g12">
-      <a style="--col:4;--span:6" class="card big rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Abrigo de pelo con tachas</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+      <a style="--col:4;--span:6" data-speed=".55" class="card big rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Abrigo de pelo con tachas</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
     </div>
   </section>
 
@@ -330,11 +331,11 @@ Terciopelo verde botella y un escudo con historia.</p></header>
     <header class="chapter rv"><h2>Audaz</h2><p>Atreverse es la nueva elegancia.
 Brocados y lentejuelas con fuego.</p></header>
     <div class="grid g12">
-      <a style="--col:2;--span:4" class="card rv" href="#"><div class="ph"><img src="img/aud-1.jpg?v=3" alt=""></div><div class="meta"><div class="name">Traje de brocado</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
-      <a style="--col:7;--span:4;--drop:var(--pair-drop)" class="card rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+      <a style="--col:2;--span:4" data-speed=".35" class="card rv" href="#"><div class="ph"><img src="img/aud-1.jpg?v=3" alt=""></div><div class="meta"><div class="name">Traje de brocado</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+      <a style="--col:7;--span:4;--drop:var(--pair-drop)" data-speed="1" class="card rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
     </div>
     <div class="grid g12">
-      <a style="--col:4;--span:6" class="card big rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Abrigo de pelo con tachas</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+      <a style="--col:4;--span:6" data-speed=".55" class="card big rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Abrigo de pelo con tachas</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
     </div>
   </section>
 
@@ -485,6 +486,31 @@ Satén verde y destellos inesperados.</p></header>
   }
   const feats = [...document.querySelectorAll('[data-parallax]')];
 
+  // Flotación (solo desktop): cada card sube a su ritmo (data-speed) y se asienta con inercia.
+  // Con la fila centrada en pantalla el desplazamiento es 0 = layout de Figma.
+  // Usa la propiedad `translate` para no pisar el `transform` de la entrada (.rv).
+  const desk = matchMedia('(min-width:769px)');
+  const amp = parseFloat(cs.getPropertyValue('--float')) || 0;
+  const floats = reduce ? [] : [...document.querySelectorAll('.g12 > [data-speed]')]
+    .map(el => ({ el, row: el.parentElement, k: +el.dataset.speed, y: null }));
+  let floating = false, prev = 0;
+  function drift(now){
+    const ease = 1 - Math.exp(-(prev ? now - prev : 16) / 240);
+    prev = now;
+    let moving = false;
+    for (const f of floats){
+      if (!desk.matches){ f.el.style.translate = ''; f.y = null; continue; }
+      const r = f.row.getBoundingClientRect();
+      const p = Math.max(-1, Math.min(1, (r.top + r.height/2 - innerHeight/2) / ((innerHeight + r.height)/2)));
+      const to = p * amp * f.k;
+      f.y = f.y === null ? to : f.y + (to - f.y) * ease;
+      if (Math.abs(to - f.y) > .05) moving = true; else f.y = to;
+      f.el.style.translate = `0 ${f.y.toFixed(2)}px`;
+    }
+    if (moving) requestAnimationFrame(drift); else { floating = false; prev = 0; }
+  }
+  const kick = () => { if (!floating && floats.length){ floating = true; requestAnimationFrame(drift); } };
+
   function frame(){
     const vh = innerHeight;
     const r = dark.getBoundingClientRect();
@@ -496,6 +522,7 @@ Satén verde y destellos inesperados.</p></header>
       if (b.bottom < -200 || b.top > vh + 200) continue;
       const p = (b.top + b.height/2 - vh/2) / (vh + b.height); // -0.5..0.5
     }
+    kick();
     const y = scrollY, past = hero.getBoundingClientRect().bottom < 64;
     if (!past){ hdr.classList.remove('solid','hide'); }
     else if (y > lastY + 4){ hdr.classList.add('hide'); }
