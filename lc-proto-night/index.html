@@ -40,8 +40,8 @@
   --pair-drop:14.045cqw;/* caída de la card derecha: 200 sobre 1424 */
   --text-inset:12px;    /* grid/text-inset        12 | 12 */
   --ease:cubic-bezier(.16,.84,.3,1); /* UI: header, hover */
-  --float:56px; /* flotación de las cards editoriales (desktop): único valor a tocar; 0 la apaga */
-  --rise:24px; /* recorrido vertical de la entrada (único valor global) */
+  --float:0px; /* flotación de las cards editoriales (desktop): APAGADA (0). Antes 56px */
+  --rise:0px; /* recorrido vertical de la entrada: APAGADO, solo fade in (antes 24px) */
   --stagger:.18; /* s entre hermanos de una misma fila, x --tempo */
   --soft:cubic-bezier(.22,.61,.36,1); /* atmósfera: hero, reveals, fundidos de imagen */
   /* MOTION · escala de Do mayor, entonación justa. Tónica = 0.4s.
@@ -203,7 +203,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 /* ---------- MOBILE (≤768px) · Figma "Landing Mobile Final" 360 ---------- */
 @media (max-width:768px){
-  :root{--gap:64px;--block-gap:36px;--rise:16px}
+  :root{--gap:64px;--block-gap:36px;--rise:0px}
   .topbar img{display:none}
   .topbar .txt{display:flex;font-size:12px;line-height:16px;padding:0 12px}
   .topbar .tb-nav,.topbar .tb-close{display:none}
