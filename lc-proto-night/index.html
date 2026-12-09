@@ -144,6 +144,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .lookbook .look-img .name{font-size:clamp(0.875rem,0.508rem + 0.410vw,1rem);line-height:clamp(1.0625rem,0.696rem + 0.410vw,1.1875rem)}
 .lookbook .look-img .price{margin-top:8px;line-height:clamp(1.0625rem,0.696rem + 0.410vw,1.1875rem)}
 .pcard .ph{aspect-ratio:353/530;overflow:hidden;background:var(--surface-product)}
+.ph.tone::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:rgb(249,248,244);mix-blend-mode:multiply}  /* pendientes: fondo #f7f7f9 → #f1f0ee, el mismo gris que el resto de fotos */
 .ph.empty{background:#fff}  /* Figma: card en blanco = #ffffff */
 .ph img{height:calc(100% + 1px)}  /* sobresale 1px y el marco recorta: sin raya clara por redondeo de subpíxel */
 .band-dark .card .ph,.band-dark .pcard .ph,.band-dark .look-img .ph{background:var(--surface-dark)}
@@ -360,7 +361,7 @@ Satén verde y destellos inesperados.</p></header>
     <div class="gifts-head"><h2>Para regalar</h2><a href="#">Ver guía de regalos</a></div>
     <div class="gifts">
       <a class="pcard rv" href="#"><div class="ph"><img src="img/f-gift-1.jpg" alt=""></div><div class="meta"><div class="tag">Regalo</div><div class="name">Bolso leopardo</div><div class="price">00,00 €</div></div></a>
-      <a class="pcard rv" href="#"><div class="ph"><img src="img/f-gift-2b.jpg" alt=""></div><div class="meta"><div class="tag">Regalo</div><div class="name">Pendientes joya</div><div class="price">00,00 €</div></div></a>
+      <a class="pcard rv" href="#"><div class="ph tone"><img src="img/f-gift-2b.jpg" alt=""></div><div class="meta"><div class="tag">Regalo</div><div class="name">Pendientes joya</div><div class="price">00,00 €</div></div></a>
       <a class="pcard rv" href="#"><div class="ph"><img src="img/f-gift-3.jpg" alt=""></div><div class="meta"><div class="tag">Regalo</div><div class="name">Bolso de pelo</div><div class="price">00,00 €</div></div></a>
       <a class="pcard rv" href="#"><div class="ph"><img src="img/f-gift-4.jpg" alt=""></div><div class="meta"><div class="tag">Regalo</div><div class="name">Bolso con tachas</div><div class="price">00,00 €</div></div></a>
     </div>
