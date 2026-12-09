@@ -78,8 +78,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
 .hero .media picture{display:block;width:100%;height:100%}
 .hero .media img{position:absolute;inset:0}  /* Safari iOS: no depender del % de alto a través de <picture> */
 .hero .media{position:absolute;inset:0}
-.hero .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity calc(1.2s * var(--tempo)) var(--soft)}
-.hero .media video.on{opacity:1}
 .hero .copy{position:absolute;left:0;right:0;bottom:100px;text-align:center}  /* Figma desktop: texto a 100px del borde inferior */
 .hero h1{font-weight:800;font-size:clamp(1.5rem,0.950rem + 0.615vw,1.6875rem);line-height:clamp(1.75rem,1.016rem + 0.820vw,2rem);text-transform:uppercase}
 .hero p{font-size:clamp(0.875rem,0.508rem + 0.410vw,1rem);line-height:clamp(1.1875rem,0.637rem + 0.615vw,1.375rem);margin-top:8px}
@@ -212,7 +210,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   .header{height:48px;margin-bottom:-48px;padding:0 12px}
   .header .logo-animal svg{width:135px;height:20px}
   .hero{height:auto;aspect-ratio:9/16;margin-top:-48px}  /* 9:16; empieza bajo el ribbon y sube solo tras el header (48) */
-  .hero .media img,.hero .media video{object-position:50% 0}  /* el material es 9:16: recorta por abajo, no la cabeza */
+  .hero .media img{object-position:50% 0}  /* el material es 9:16: recorta por abajo, no la cabeza */
   .hero .copy{top:auto;bottom:64px;padding:0 24px}
   .hero h1{font-size:20px;line-height:28px}  /* Figma mobile: hero title 20/28 */
   .grid{padding:0 var(--inset)}
@@ -275,7 +273,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
   <!-- HERO (vídeo; la imagen es el póster y el respaldo) -->
   <section class="hero" id="hero">
-    <div class="media"><picture><source media="(max-width:768px)" srcset="img/hero-m.jpg?v=7"><img src="img/hero.jpg?v=7" alt=""></picture><video muted loop playsinline preload="auto" data-src="video/hero-v5.mp4" data-src-m="video/hero-m-v5.mp4" aria-hidden="true"></video></div>
+    <div class="media"><picture><source media="(max-width:768px)" srcset="img/hero-m.jpg?v=7"><img src="img/hero.jpg?v=7" alt=""></picture></div>
     <div class="copy">
       <h1>The Last Night</h1>
       <p>Dressed for the most special night of the year.</p>
@@ -423,14 +421,6 @@ Satén verde y destellos inesperados.</p></header>
   const stagger = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--stagger')) || .14;
   const hero = document.getElementById('hero');
   requestAnimationFrame(() => setTimeout(() => hero.classList.add('in'), 60));
-
-  // hero en vídeo: se carga tras la imagen; sin movimiento reducido ni ahorro de datos
-  const hv = document.querySelector('.hero .media video');
-  if (hv && !reduce && !(navigator.connection && navigator.connection.saveData)){
-    hv.src = matchMedia('(max-width:768px)').matches ? hv.dataset.srcM : hv.dataset.src;
-    hv.addEventListener('playing', () => hv.classList.add('on'), { once:true });
-    hv.play().catch(() => {});
-  }
 
   // Reveal on enter
   const io = new IntersectionObserver(es => es.forEach(e => {
