@@ -216,6 +216,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   .grid{padding:0 var(--inset)}
   .card{flex:1 1 0}
   .card .meta,.card.look .meta,.pcard .meta,.gifts .pcard .meta{height:auto;padding-bottom:24px}  /* Figma: padding 0/12/24/12 */
+  .g12.tri{flex-wrap:wrap}
+  .g12.tri .card:first-child{flex:0 0 100%}  /* RADIANTE mobile: 1 card a ancho completo + 2 */
   .card.big{flex:0 0 100%}
   .card.big .ph{aspect-ratio:2/3}
   .feature{aspect-ratio:2/3}
@@ -283,14 +285,12 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <!-- IMPONENTE -->
   <section class="sec">
     <header class="chapter rv"><h2>Imponente</h2><p>Hay entradas que no se olvidan.
-Pata de gallo y pelo que se imponen.</p></header>
+Pata de gallo que se impone.</p></header>
     <div class="grid g12">
-      <a style="--col:2;--span:4" data-speed=".35" class="card rv" href="#"><div class="ph"><img src="img/f-imp-look.jpg" alt=""></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+      <a style="--col:3;--span:4" data-speed=".35" class="card rv" href="#"><div class="ph"><img src="img/f-imp-look.jpg" alt=""></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
       <a style="--col:7;--span:4" data-speed="1" class="card rv" href="#"><div class="ph"><img src="img/f-imp-prod.jpg" alt=""></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
     </div>
   </section>
-
-  <div class="sec feature bleed rv" data-parallax><img src="img/f-lazo.jpg" alt=""></div>
 
   <!-- ============ DARK BAND ============ -->
   <div class="sec band-dark" id="dark">
@@ -310,9 +310,11 @@ Negro, brillo y joya que atraen.</p></header>
       </div>
     </section>
 
-    <!-- DISTINGUIDA -->
+    <div class="sec feature bleed rv" data-parallax><img src="img/f-lazo.jpg" alt=""></div>
+
+    <!-- SERENA -->
     <section class="sec">
-      <header class="chapter rv"><h2>Distinguida</h2><p>La elegancia no levanta la voz.
+      <header class="chapter rv"><h2>Serena</h2><p>La elegancia no levanta la voz.
 Terciopelo verde botella y un escudo con historia.</p></header>
       <div class="lookbook">
         <a class="look-img rv" href="#"><div class="ph"><img src="img/f-dist-look.jpg" alt=""></div><div class="meta"><div class="name">Compra el look</div><div class="price">4 productos</div></div></a>
@@ -329,10 +331,10 @@ Terciopelo verde botella y un escudo con historia.</p></header>
 
     <!-- AUDAZ -->
     <section class="sec">
-    <header class="chapter rv"><h2>Audaz</h2><p>Atreverse es la nueva elegancia.
-Brocados y lentejuelas con fuego.</p></header>
+    <header class="chapter rv"><h2>Audaz</h2><p>Esta noche no se pide permiso.
+Leopardo, brocados y lentejuelas con fuego.</p></header>
     <div class="grid g12">
-      <a style="--col:2;--span:4" data-speed=".35" class="card rv" href="#"><div class="ph"><img src="img/f-aud-1.jpg" alt=""></div><div class="meta"><div class="name">Traje de brocado</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+      <a style="--col:3;--span:4" data-speed=".35" class="card rv" href="#"><div class="ph"><img src="img/f-aud-1.jpg" alt=""></div><div class="meta"><div class="name">Traje de brocado</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
       <a style="--col:7;--span:4" data-speed="1" class="card rv" href="#"><div class="ph"><img src="img/f-aud-2.jpg" alt=""></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
     </div>
   </section>
@@ -343,23 +345,19 @@ Brocados y lentejuelas con fuego.</p></header>
     <section class="sec">
       <header class="chapter rv"><h2>Radiante</h2><p>Brindar hasta el final.
 Satén verde y destellos inesperados.</p></header>
-      <div class="lookbook">
-        <a class="look-img rv" href="#"><div class="ph"><img src="img/f-rad-look.jpg" alt=""></div><div class="meta"><div class="name">Compra el look</div><div class="price">4 productos</div></div></a>
-        <div class="prods">
-          <a class="pcard rv" href="#"><div class="ph"><img src="img/f-rad-1.jpg" alt=""></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
-          <a class="pcard rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
-          <a class="pcard rv" href="#"><div class="ph empty ready"></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
-          <a class="pcard rv" href="#"><div class="ph"><img src="img/f-rad-4.jpg" alt=""></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw"><i class="on"></i></div></div></a>
-        </div>
-      </div>
-    </section>
+    <div class="grid g12 tri">
+      <a style="--col:1;--span:4" data-speed=".35" class="card rv" href="#"><div class="ph"><img src="img/f-rad-c1.jpg" alt=""></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+      <a style="--col:5;--span:4" data-speed="1" class="card rv" href="#"><div class="ph"><img src="img/f-rad-c2.jpg" alt=""></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+      <a style="--col:9;--span:4" data-speed=".55" class="card rv" href="#"><div class="ph"><img src="img/f-rad-c3.jpg" alt=""></div><div class="meta"><div class="name">Product item name</div><div class="price">00,00 €</div><div class="sw plp"><i class="on"></i></div></div></a>
+    </div>
+  </section>
 
   </div>
   <!-- ============ /DARK BAND ============ -->
 
   <!-- PARA REGALAR -->
   <section class="after-dark">
-    <div class="gifts-head"><h2>Para regalar</h2><a href="#">Ver Gift guide</a></div>
+    <div class="gifts-head"><h2>Para regalar</h2><a href="#">Ver guía de regalos</a></div>
     <div class="gifts">
       <a class="pcard rv" href="#"><div class="ph"><img src="img/f-gift-1.jpg" alt=""></div><div class="meta"><div class="tag">Regalo</div><div class="name">Bolso leopardo</div><div class="price">00,00 €</div></div></a>
       <a class="pcard rv" href="#"><div class="ph"><img src="img/f-gift-2.jpg" alt=""></div><div class="meta"><div class="tag">Regalo</div><div class="name">Pendientes joya</div><div class="price">00,00 €</div></div></a>
